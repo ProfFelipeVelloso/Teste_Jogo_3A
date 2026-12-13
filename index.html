@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Caçada ao Tesouro da Língua Portuguesa - atividades educativas para o 3º ano."
+    />
+    <title>Caçada ao Tesouro | 3º A</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="class-sign">
+        <span class="cap">🎓</span>
+        <div><strong>3º A</strong><small>Profº Felipe Velloso</small></div>
+      </div>
+      <div class="brand">
+        <h1>Caçada ao Tesouro</h1>
+        <p>da Língua Portuguesa</p>
+      </div>
+      <div class="score-box">
+        <span>⭐ <strong id="total-points">0</strong> pontos</span>
+        <span>🏅 <strong id="medal-count">0</strong> medalhas</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-card" id="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow">AVENTURA DE APRENDIZAGEM</p>
+          <h2>Olá, explorador(a)!</h2>
+          <p>Antes de começar sua aventura, escreva seu nome completo.</p>
+          <form id="student-form">
+            <label for="student-name">Nome completo</label>
+            <input
+              id="student-name"
+              name="student-name"
+              type="text"
+              autocomplete="name"
+              placeholder="Digite seu nome completo..."
+              minlength="3"
+              maxlength="70"
+              required
+            />
+            <button class="button button-green" type="submit">
+              🗺️ Iniciar minha missão
+            </button>
+            <p class="form-hint" id="name-hint">
+              Seu nome aparecerá nas mensagens de conquista.
+            </p>
+          </form>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="sun">☀️</div>
+          <div class="island">🌴 🏝️ 🌴</div>
+          <div class="treasure">🧭</div>
+          <div class="parrot">🦜</div>
+        </div>
+      </section>
+
+      <section class="adventure hidden" id="adventure">
+        <div class="greeting">
+          <div>
+            <span class="eyebrow">BEM-VINDO(A), EXPLORADOR(A)</span>
+            <h2 id="student-greeting">Vamos começar!</h2>
+          </div>
+          <div class="progress-summary">
+            <span id="progress-label">0 de 5 missões concluídas</span>
+            <div class="progress-track"><div id="progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="map-intro">
+          <span>🗺️</span>
+          <div>
+            <h3>Escolha sua próxima aventura</h3>
+            <p>Complete uma missão para abrir o caminho até a próxima ilha.</p>
+          </div>
+          <span>🦜</span>
+        </div>
+
+        <div class="mission-map" id="mission-map">
+          <button class="mission-card available" data-mission="0">
+            <span class="mission-number">1ª MISSÃO</span
+            ><span class="mission-icon">🔤</span>
+            <strong>Complete as palavras</strong
+            ><small>Descubra as letras que faltam.</small
+            ><span class="status">▶ Começar</span>
+          </button>
+          <button class="mission-card locked" data-mission="1" disabled>
+            <span class="mission-number">2ª MISSÃO</span
+            ><span class="mission-icon">🔎</span> <strong>Caça-palavras</strong
+            ><small>Encontre palavras escondidas.</small
+            ><span class="status">🔒 Bloqueada</span>
+          </button>
+          <button class="mission-card locked" data-mission="2" disabled>
+            <span class="mission-number">3ª MISSÃO</span
+            ><span class="mission-icon">🧩</span> <strong>Cruzadinhas</strong
+            ><small>Resolva as pistas.</small
+            ><span class="status">🔒 Bloqueada</span>
+          </button>
+          <button class="mission-card locked" data-mission="3" disabled>
+            <span class="mission-number">4ª MISSÃO</span
+            ><span class="mission-icon">🖼️</span>
+            <strong>Ligue a palavra à imagem</strong
+            ><small>Faça as combinações.</small
+            ><span class="status">🔒 Bloqueada</span>
+          </button>
+          <button class="mission-card locked" data-mission="4" disabled>
+            <span class="mission-number">5ª MISSÃO</span
+            ><span class="mission-icon">✍️</span>
+            <strong>Desperte sua criatividade</strong
+            ><small>Crie uma história.</small
+            ><span class="status">🔒 Bloqueada</span>
+          </button>
+        </div>
+        <div class="encouragement">
+          🏆
+          <strong
+            >Você está no caminho para se tornar um grande leitor e
+            escritor!</strong
+          >
+          Continue explorando!
+        </div>
+      </section>
+
+      <section class="game-panel hidden" id="game-panel" aria-live="polite">
+        <div class="game-top">
+          <button class="button button-light" id="back-to-map">← Mapa</button>
+          <span class="mission-tag" id="mission-tag">1ª MISSÃO</span>
+          <span class="game-points"
+            >⭐ <strong id="game-points">0</strong> pontos</span
+          >
+        </div>
+        <div id="game-content"></div>
+        <div
+          class="feedback"
+          id="feedback"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section class="finish-card hidden" id="finish-card">
+        <div class="finish-chest">🏆</div>
+        <p class="eyebrow">TESOURO CONQUISTADO</p>
+        <h2>Parabéns, <span id="finish-name"></span>!</h2>
+        <p>
+          Você concluiu todas as cinco missões da Caçada ao Tesouro da Língua
+          Portuguesa!
+        </p>
+        <div class="big-stars">⭐ ⭐ ⭐</div>
+        <p class="finish-total">
+          Sua aventura terminou com
+          <strong id="finish-points">0</strong> pontos.
+        </p>
+        <button class="button button-green" id="restart-adventure">
+          ↻ Jogar novamente
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      Feito para aprender brincando • Turma 3º A • Professor Felipe Velloso
+    </footer>
+
+    <div
+      class="modal-backdrop hidden"
+      id="congrats-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="congrats-title"
+    >
+      <div class="congrats-modal">
+        <div class="modal-stars">🌟 ⭐ 🌟</div>
+        <p class="eyebrow">MISSÃO CONCLUÍDA</p>
+        <h2 id="congrats-title">Parabéns!</h2>
+        <p id="congrats-message"></p>
+        <div class="reward" id="reward-message">
+          🏅 Você ganhou uma medalha!
+        </div>
+        <button class="button button-green" id="continue-button">
+          Continuar a aventura →
+        </button>
+      </div>
+    </div>
+  </body>
+</html>
